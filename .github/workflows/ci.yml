@@ -4,6 +4,12 @@ on:
   - push
   - pull_request
 
+# 平台作业末尾的 softprops/action-gh-release 需要 contents: write 才能
+# 创建 draft release（tag vnext）；fork 仓库默认 token 只有只读，不声明
+# 会在发布步骤 403（Resource not accessible by integration）。
+permissions:
+  contents: write
+
 jobs:
   media_kit-tests-windows:
     name: package:media_kit tests (Windows)
